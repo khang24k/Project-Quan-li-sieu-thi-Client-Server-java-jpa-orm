@@ -1,0 +1,39 @@
+Dựa trên cấu trúc mã nguồn, các lớp giao diện (UI) và các Entity/DAO đã có trong dự án, 
+ứng dụng PhanTanBTL (Hệ thống quản lý Siêu thị/Cửa hàng) hiện đang có các chức năng chính sau:
+
+1. Hệ thống Đăng nhập và Phân quyền (LoginFrame)
+Đăng nhập bằng tài khoản (mã nhân viên) và mật khẩu.
+Phân quyền truy cập: Dựa trên Role của tài khoản, hệ thống sẽ điều hướng người dùng:
+Admin Dashboard: Dành cho cấp Quản lý (truy cập toàn bộ chức năng, xem báo cáo tổng quan).
+User Dashboard: Dành cho Nhân viên bán hàng (chủ yếu là bán hàng và xem thống kê cá nhân).
+
+2. Quản lý Bán hàng (QuanLyBanHangFrame)
+Tạo hóa đơn bán hàng mới cho khách hàng.
+Tìm kiếm và thêm sản phẩm vào giỏ hàng/hóa đơn.
+Điều chỉnh số lượng mua, tính toán tổng tiền tự động dựa trên đơn giá và số lượng.
+Ghi nhận thông tin người lập hóa đơn (nhân viên đang đăng nhập) và khách hàng mua hàng (có thể có tích điểm cho Khách hàng).
+
+3. Quản lý Sản phẩm (QuanLySanPhamFrame)
+Hiển thị danh sách toàn bộ sản phẩm hiện có trong kho.
+Thêm mới, chỉnh sửa thông tin (tên, giá, số lượng) hoặc xóa sản phẩm.
+Quản lý danh mục đi kèm (Loại sản phẩm) và Nguồn gốc (Nhà cung cấp).
+
+4. Quản lý Nhân viên (QuanLyNhanVienFrame)
+Thường chỉ dành cho quyền Admin.
+Hiển thị danh sách nhân sự.
+Thêm mới nhân viên, thiết lập thông tin cá nhân (Họ tên, SĐT, Địa chỉ, Chức danh).
+Tự động cấp tài khoản đăng nhập cho nhân viên mới và thiết lập phân quyền (ADMIN / USER).
+
+5. Quản lý Hóa đơn (QuanLyHoaDonFrame)
+Xem lịch sử các giao dịch bán hàng đã thực hiện.
+Tra cứu chi tiết của từng hóa đơn (Chi tiết hóa đơn gồm các sản phẩm nào, số lượng bao nhiêu, giá tiền từng món).
+
+6. Thống kê & Báo cáo (ThongKeChartAdminPanel, ThongKeChartUserPanel)
+Sử dụng biểu đồ (Chart) để trực quan hóa dữ liệu bán hàng.
+Dành cho Admin: Xem biểu đồ tổng quan về doanh thu của toàn cửa hàng, tình hình bán hàng theo thời gian hoặc hiệu suất của từng nhân viên.
+Dành cho User: Xem biểu đồ thành tích bán hàng, doanh số cá nhân của chính nhân viên đó.
+Các chức năng tiềm năng (Đã có Database & Code nền tảng nhưng có thể chưa có màn hình UI riêng biệt):
+
+Quản lý Nhập hàng (HoaDonNhap, ChiTietDonNhap): Theo dõi việc nhập hàng hóa từ nhà cung cấp vào kho.
+Quản lý Khách hàng (KhachHang): Quản lý thông tin liên hệ và lưu trữ điểm tích lũy của khách hàng thân thiết.
+Quản lý Nhà cung cấp & Loại sản phẩm: Có thể đang được tích hợp chung trong lúc Thêm mới Sản phẩm, hoặc thiết lập thông qua code khởi tạo.
